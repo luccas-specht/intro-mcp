@@ -7,19 +7,22 @@ const server = new McpServer({
   version: '1.0.0',
 });
 
-server.registerTool('add', {
-  title: 'Addition Tool',
-  description: 'add two numbers together',
-  parameters: z.object({
-    a: z.number(),
-    b: z.number(),
-  }),
-  async handler({ a, b }) {
-    return {
-      content: [{ type: 'text', text: `${a + b}` }],
-    };
+server.registerTool(
+  'add',
+  {
+    title: 'Addition Tool',
+    description: 'Add two numbers together',
+    inputSchema: z.object({
+      a: z.number(),
+      b: z.number(),
+    }),
   },
-});
+  async ({ a, b }) => {
+    return {
+      content: [{ type: 'text', text: String(a + b) }],
+    };
+  }
+);
 
 const transport = new StdioServerTransport();
 await server.connect(transport);

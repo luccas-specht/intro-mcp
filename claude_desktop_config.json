@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "add-server": {
+      "command": "C:\\Program Files\\nodejs\\node.exe",
+      "args": ["C:\\Users\\lucca\\Desktop\\intro-mcp\\mcp.js"],
+      "cwd": "C:\\Users\\lucca\\Desktop\\intro-mcp"
+    }
+  }
+}
